@@ -374,4 +374,4 @@ MIT
 
 ## 👨‍💻 Author
 
-RubberTapAI Capstone Project
+Jacob Mary Tapere
