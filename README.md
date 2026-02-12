@@ -1,181 +1,277 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# RubberTapAI - NestJS Backend API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A production-grade NestJS backend for the RubberTapAI application with Appwrite integration for data persistence.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 🎯 Project Overview
 
-## Description
-
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
-
-```bash
-$ npm install
-```
-
-## Compile and run the project
-
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
-
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
-```
-
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
-
-# Production-Grade NestJS Application
-
-This is a real-world example of how professional software engineers structure and build NestJS applications for production use.
+RubberTapAI is a capstone project featuring a scalable Node.js backend built with NestJS and Appwrite. This API manages user authentication, data persistence, and business logic with modern architecture patterns.
 
 ## 🏗️ Architecture Overview
 
-This project demonstrates a **modular, scalable architecture** used in production e-commerce systems.
-
 ```
 src/
-├── app/                        # Feature modules (business domains)
-│   ├── orders/                 # Order management domain
-│   │   ├── dto/                # Data Transfer Objects (input/output validation)
-│   │   ├── entities/           # Database models (TypeORM entities)
-│   │   ├── orders.controller.ts # HTTP endpoints
-│   │   ├── orders.service.ts   # Business logic
-│   │   └── orders.module.ts    # Module configuration
-│   ├── products/               # Product catalog domain
-│   └── users/                  # User management domain
-├── common/                     # Shared utilities across the app
-│   ├── filters/                # Exception filters (error handling)
-│   ├── interceptors/           # Request/response transformation
-│   ├── guards/                 # Authentication & authorization
-│   └── decorators/             # Custom decorators
-├── config/                     # Configuration files
-├── main.ts                     # Application entry point
-└── app.module.ts               # Root module
+├── app/                          # Feature modules
+│   ├── common/                   # Shared utilities
+│   │   ├── decorators/           # Custom decorators (@CurrentUser, @Roles)
+│   │   ├── filters/              # Exception handling
+│   │   ├── guards/               # Authentication & authorization
+│   │   ├── interceptors/         # Request/response transformation
+│   │   └── pipes/                # Validation pipes
+│   └── user/                     # User management module
+│       ├── dto/                  # Data Transfer Objects
+│       ├── entities/             # Data models
+│       ├── interface/            # TypeScript interfaces
+│       ├── users.controller.ts   # HTTP endpoints
+│       ├── users.service.ts      # Business logic
+│       ├── users.module.ts       # Module configuration
+│       └── users.spec.ts         # Unit tests
+├── config/                       # Configuration
+│   ├── appwrite.module.ts        # Appwrite service module
+│   └── appwrite.ts               # Appwrite configuration
+├── main.ts                       # Application entry point
+└── app.module.ts                 # Root module
 ```
 
-## 🎯 Why This Structure?
+## 📋 Features
 
-### 1. **Separation of Concerns**
+- **User Management**: Create, read, update, delete users
+- **Appwrite Integration**: Backend-as-a-service for data persistence
+- **Validation**: DTOs with class-validator for input validation
+- **Authentication**: Role-based access control
+- **Error Handling**: Global exception filters for consistent error responses
+- **Request Transformation**: Interceptors for logging and response formatting
+- **API Documentation**: Ready for Swagger integration
+- **Unit & E2E Tests**: Comprehensive test coverage with Jest
 
-Each layer has a specific responsibility:
+## 🚀 Getting Started
 
-- **Controllers**: Handle HTTP requests/responses
-- **Services**: Contain business logic
-- **Entities**: Define database schema
-- **DTOs**: Validate input/output data
-- **Guards**: Handle authentication/authorization
-- **Filters**: Handle errors consistently
+### Prerequisites
 
-### 2. **Modularity**
+- Node.js (v16+)
+- npm or yarn
+- Appwrite server (self-hosted or Appwrite Cloud)
 
-Features are isolated in modules:
+### Installation
 
-- Easy to test independently
-- Teams can work on different modules
-- Can be extracted to microservices later
-- Reusable across projects
+```bash
+# Clone the repository
+git clone <repository-url>
+cd rubbertapai-nest
 
-### 3. **Scalability**
+# Install dependencies
+npm install
+```
 
-As your app grows:
+### Environment Setup
 
-- Add new modules without touching existing code
-- Clear boundaries between features
-- Easy to find and modify code
-- Performance optimizations per module
+Create a `.env` file in the root directory:
+
+```env
+# Application
+NODE_ENV=development
+PORT=3000
+
+# Appwrite Configuration
+APPWRITE_ENDPOINT=https://your-appwrite-instance.com/v1
+APPWRITE_PROJECT_ID=your_project_id
+APPWRITE_API_KEY=your_api_key
+APPWRITE_DATABASE_ID=your_database_id
+
+# Collections
+APPWRITE_USER_COLLECTION_ID=your_user_collection_id
+APPWRITE_CHAT_COLLECTION_ID=your_chat_collection_id
+APPWRITE_PLOT_COLLECTION_ID=your_plot_collection_id
+APPWRITE_PROD_COLLECTION_ID=your_product_collection_id
+APPWRITE_TREE_COLLECTION_ID=your_tree_collection_id
+APPWRITE_MESS_COLLECTION_ID=your_message_collection_id
+APPWRITE_STOR_COLLECTION_ID=your_storage_collection_id
+APPWRITE_REPO_COLLECTION_ID=your_report_collection_id
+APPWRITE_LEAF_COLLECTION_ID=your_leaf_collection_id
+APPWRITE_RATE_FEED_COLLECTION_ID=your_rating_feedback_collection_id
+APPWRITE_NOTIF_COLLECTION_ID=your_notification_collection_id
+APPWRITE_PAY_COLLECTION_ID=your_payment_collection_id
+APPWRITE_ANALYTICS_COLLECTION_ID=your_analytics_collection_id
+
+# API Keys
+RUBBERTAPAI_API_KEY=your_api_key
+WEATHER_KEY=your_weather_api_key
+WEATHER_ENDPOINT=https://weather-api-endpoint.com
+
+# JWT
+JWT_SECRET=your_jwt_secret_key
+```
+
+## 🏃 Running the Application
+
+```bash
+# Development mode
+npm run start
+
+# Development with auto-reload
+npm run start:dev
+
+# Production mode
+npm run start:prod
+```
+
+## 🧪 Testing
+
+```bash
+# Unit tests
+npm run test
+
+# E2E tests
+npm run test:e2e
+
+# Test coverage
+npm run test:cov
+```
+
+## 📚 User Module
+
+### User Entity
+
+Users have the following properties:
+
+```typescript
+interface User {
+  $id: string;
+  $createdAt?: string;
+  email: string;
+  fullName: string;
+  fName: string;
+  lName: string;
+  subscription: boolean;
+  username: string;
+  imageURL: string;
+  API_KEY: string;
+  notif: boolean;
+  pushToken: string;
+  weatherAlert: boolean;
+  messageAlert: boolean;
+  marketAlert: boolean;
+}
+```
+
+### API Endpoints
+
+#### Create User
+
+```
+POST /users
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "fullName": "John Doe",
+  "fName": "John",
+  "lName": "Doe",
+  "subscription": true,
+  "username": "johndoe",
+  "imageURL": "https://...",
+  "API_KEY": "key123",
+  "notif": true,
+  "pushToken": "token123",
+  "weatherAlert": true,
+  "messageAlert": true,
+  "marketAlert": false
+}
+```
+
+#### Get All Users
+
+```
+GET /users
+```
+
+#### Get User by ID
+
+```
+GET /users/:id
+```
+
+#### Update User
+
+```
+PATCH /users/:id
+Content-Type: application/json
+
+{
+  "email": "newemail@example.com"
+  // ... other fields to update
+}
+```
+
+#### Delete User
+
+```
+DELETE /users/:id
+```
 
 ## 🔑 Key Production Patterns
 
-### 1. **Environment Configuration**
+### 1. Global Configuration Module
+
+Configuration is centralized and loaded from environment variables:
 
 ```typescript
-// Never hardcode secrets!
 ConfigModule.forRoot({
-  envFilePath: `.env.${process.env.NODE_ENV}`,
-  load: [databaseConfig, appConfig],
+  isGlobal: true,
+  load: [appwriteConfig],
 });
 ```
 
-**Why?**
+### 2. Appwrite Service
 
-- Different configs for dev/staging/production
-- Secrets never in code
-- Easy to change without redeploying
+Global service for database operations:
 
-### 2. **Validation Pipeline**
+```typescript
+@Global()
+@Module({
+  providers: [AppwriteService],
+  exports: [AppwriteService],
+})
+export class AppwriteModule {}
+```
+
+### 3. Business Logic in Services
+
+All database operations and business logic are in services:
+
+```typescript
+async create(createUserDto: CreateUserDto): Promise<User> {
+  const databaseId = this.appwriteService.getDatabaseId();
+  const collectionId = this.appwriteService.getCollectionId('user');
+
+  const user = await this.appwriteService.databases.createDocument(
+    databaseId,
+    collectionId,
+    'unique()',
+    { ...createUserDto },
+  );
+
+  return this.mapAppwriteDocToUser(user);
+}
+```
+
+### 4. DTOs for Validation
+
+Input validation using class-validator:
+
+```typescript
+export class CreateUserDto {
+  @IsEmail()
+  email: string;
+
+  @IsString()
+  fullName: string;
+  // ... other validated fields
+}
+```
+
+### 5. Pipes for Validation
+
+Global validation pipeline:
 
 ```typescript
 app.useGlobalPipes(
@@ -187,392 +283,95 @@ app.useGlobalPipes(
 );
 ```
 
-**Why?**
+### 6. Exception Filters
 
-- Automatic input validation
-- Prevents malicious data
-- Type safety
-- Clear error messages
-
-### 3. **Global Exception Filter**
+Consistent error handling:
 
 ```typescript
 app.useGlobalFilters(new HttpExceptionFilter());
 ```
 
-**Why?**
+### 7. Interceptors
 
-- Consistent error responses
-- Hide sensitive errors from users
-- Log errors for debugging
-- Better user experience
-
-### 4. **Authentication & Authorization**
+Request/response transformation and logging:
 
 ```typescript
-@UseGuards(JwtAuthGuard, RolesGuard)
-@Roles('admin')
-async deleteOrder() { }
+app.useGlobalInterceptors(new TransformInterceptor(), new LoggingInterceptor());
 ```
-
-**Why?**
-
-- Secure endpoints
-- Role-based access control
-- Declarative security
-- Easy to audit permissions
-
-### 5. **Database Relationships**
-
-```typescript
-@ManyToOne(() => User, user => user.orders)
-user: User;
-
-@OneToMany(() => OrderItem, item => item.order)
-orderItems: OrderItem[];
-```
-
-**Why?**
-
-- Automatic relationship loading
-- Type-safe queries
-- Database integrity
-- Clean data model
-
-### 6. **Business Logic in Services**
-
-```typescript
-async create(dto: CreateOrderDto) {
-  // 1. Validate products exist
-  // 2. Check stock
-  // 3. Calculate totals
-  // 4. Create order
-  // 5. Update inventory
-  // 6. Send notifications
-}
-```
-
-**Why?**
-
-- Reusable logic
-- Easy to test
-- Transaction management
-- Clear business rules
-
-### 7. **DTOs for Validation**
-
-```typescript
-export class CreateOrderDto {
-  @IsNotEmpty()
-  @IsUUID()
-  userId: string;
-
-  @IsArray()
-  @ValidateNested()
-  items: CreateOrderItemDto[];
-}
-```
-
-**Why?**
-
-- Automatic validation
-- Type safety
-- API documentation
-- Security (whitelist properties)
-
-### 8. **Swagger Documentation**
-
-```typescript
-@ApiOperation({ summary: 'Create order' })
-@ApiResponse({ status: 201, type: OrderResponseDto })
-async create() { }
-```
-
-**Why?**
-
-- Auto-generated API docs
-- Frontend knows API contract
-- Easy testing
-- Interactive API explorer
-
-## 🚀 How Professionals Use This
-
-### Order Creation Flow
-
-```
-1. POST /api/v1/orders
-   ↓
-2. JwtAuthGuard validates token
-   ↓
-3. ValidationPipe validates CreateOrderDto
-   ↓
-4. OrdersController.create() receives validated data
-   ↓
-5. OrdersService.create() executes business logic:
-   - Validates products exist
-   - Checks stock availability
-   - Creates order with items
-   - Calculates totals
-   - Updates inventory
-   ↓
-6. TransformInterceptor wraps response
-   ↓
-7. LoggingInterceptor logs request
-   ↓
-8. Client receives formatted response
-```
-
-### Error Handling Flow
-
-```
-1. Error thrown (e.g., product not found)
-   ↓
-2. HttpExceptionFilter catches error
-   ↓
-3. Filter formats error consistently
-   ↓
-4. Logs error with details
-   ↓
-5. Returns user-friendly message
-```
-
-## 📦 Real-World Features
-
-### 1. **Order Management**
-
-- Create orders with multiple items
-- Validate inventory before order
-- Calculate totals (subtotal, tax, shipping)
-- Track order status
-- Cancel orders and restore inventory
-- Filter and paginate orders
-
-### 2. **Security**
-
-- JWT authentication
-- Role-based access control
-- Rate limiting
-- Input validation
-- SQL injection prevention
-- XSS protection (Helmet)
-
-### 3. **Performance**
-
-- Database connection pooling
-- Query optimization
-- Response compression
-- Caching (when needed)
-- Pagination
-
-### 4. **Monitoring**
-
-- Request/response logging
-- Error tracking
-- Performance timing
-- Audit trails
-
-### 5. **Data Integrity**
-
-- Database transactions
-- Foreign key constraints
-- Validation at multiple layers
-- Soft deletes
-
-## 🛠️ Environment Setup
-
-### Required Environment Variables
-
-```env
-# Database
-DB_HOST=localhost
-DB_PORT=5432
-DB_USERNAME=postgres
-DB_PASSWORD=your-password
-DB_NAME=ecommerce_db
-
-# Application
-NODE_ENV=development
-PORT=3000
-ALLOWED_ORIGINS=http://localhost:3000
-
-# Security
-JWT_SECRET=your-secret-key
-JWT_EXPIRES_IN=1d
-
-# Rate Limiting
-THROTTLE_TTL=60
-THROTTLE_LIMIT=10
-```
-
-## 🧪 Testing Strategy
-
-### Unit Tests
-
-```typescript
-describe('OrdersService', () => {
-  it('should create order with valid items', async () => {
-    // Test business logic in isolation
-  });
-
-  it('should throw error for insufficient stock', async () => {
-    // Test error cases
-  });
-});
-```
-
-### Integration Tests
-
-```typescript
-describe('OrdersController (e2e)', () => {
-  it('POST /orders should create order', () => {
-    return request(app).post('/api/v1/orders').send(createOrderDto).expect(201);
-  });
-});
-```
-
-## 📈 Scaling Strategies
-
-### 1. **Horizontal Scaling**
-
-- Stateless design (no server-side sessions)
-- JWT tokens (no session store needed)
-- Database connection pooling
-
-### 2. **Microservices Migration**
-
-- Each module can become a microservice
-- Clear boundaries already defined
-- Shared models in separate package
-
-### 3. **Caching Layer**
-
-- Redis for frequently accessed data
-- Cache invalidation on updates
-- Reduce database load
-
-### 4. **Message Queues**
-
-- Bull/BullMQ for async tasks
-- Email sending
-- Report generation
-- Order processing
 
 ## 🔐 Security Best Practices
 
-1. **Never store plain text passwords** → Use bcrypt
-2. **Validate all input** → Use DTOs with class-validator
-3. **Use HTTPS in production** → Enforce SSL
-4. **Implement rate limiting** → Prevent abuse
-5. **Keep dependencies updated** → Security patches
-6. **Use environment variables** → Never commit secrets
-7. **Implement CORS properly** → Restrict origins
-8. **Log security events** → Monitor for attacks
-9. **Use helmet** → Security headers
-10. **Sanitize error messages** → Don't leak info
+1. **Environment Variables**: All sensitive data in `.env` files (never in code)
+2. **Input Validation**: DTOs with class-validator prevent malicious data
+3. **Error Handling**: Global filters hide sensitive information
+4. **CORS**: Configured for frontend integration
+5. **Compression**: Response compression for better performance
+6. **Helmet**: Security headers for production
+7. **Role-Based Access**: Guards for authorization
 
-## 📚 Key Learnings
+## 📊 Project Structure Benefits
 
-### Controllers
+- **Modularity**: Each feature is a self-contained module
+- **Testability**: Services are easily testable and mockable
+- **Scalability**: Easy to add new features without touching existing code
+- **Maintainability**: Clear separation of concerns
+- **Reusability**: Shared utilities in common module
+- **Type Safety**: Full TypeScript support
 
-- Keep them thin
-- Delegate to services
-- Handle HTTP concerns only
-- Use decorators for clarity
+## 🛠️ Technologies
 
-### Services
+- **Runtime**: Node.js
+- **Framework**: NestJS (TypeScript)
+- **Database**: Appwrite
+- **Validation**: class-validator, class-transformer
+- **Testing**: Jest, Supertest
+- **Documentation**: Swagger/OpenAPI ready
+- **DevOps**: npm scripts for build/run/test
 
-- All business logic here
-- Reusable and testable
-- Single responsibility
-- Dependency injection
+## 📈 Performance Considerations
 
-### Entities
+- Appwrite handles database connections and scaling
+- Async/await for non-blocking operations
+- Global pipes for early validation
+- Interceptors for logging and monitoring
+- Response compression enabled
 
-- Database schema definition
-- Include business methods
-- Use proper column types
-- Add indexes for performance
+## 🚀 Deployment
 
-### DTOs
+### Build for Production
 
-- Validate input/output
-- Separate create/update DTOs
-- Use class-validator
-- Auto-generate docs
+```bash
+npm run build
+```
 
-### Guards
+### Environment Variables for Production
 
-- Authentication vs authorization
-- Fail closed (deny by default)
-- Use decorators
-- Log access attempts
+Ensure all `.env` variables are set on your production server:
 
-### Interceptors
+```bash
+NODE_ENV=production
+PORT=3000
+APPWRITE_* (all Appwrite configs)
+JWT_SECRET=(strong random string)
+```
 
-- Cross-cutting concerns
-- Transform responses
-- Add logging
-- Performance monitoring
+### Running in Production
 
-### Filters
+```bash
+npm run start:prod
+```
 
-- Consistent error handling
-- User-friendly messages
-- Log for debugging
-- Hide sensitive info
-
-## 🎓 When to Use What
-
-| Scenario            | Solution             |
-| ------------------- | -------------------- |
-| HTTP endpoint       | Controller           |
-| Business logic      | Service              |
-| Database model      | Entity               |
-| Input validation    | DTO                  |
-| Authentication      | Guard (JwtAuthGuard) |
-| Authorization       | Guard (RolesGuard)   |
-| Error handling      | Filter               |
-| Logging             | Interceptor          |
-| Response formatting | Interceptor          |
-| Reusable logic      | Decorator            |
-
-## 🚦 Production Checklist
-
-- [ ] Environment variables configured
-- [ ] Database migrations (not synchronize!)
-- [ ] Logging to external service
-- [ ] Error monitoring (Sentry, etc.)
-- [ ] Rate limiting enabled
-- [ ] HTTPS enforced
-- [ ] CORS configured properly
-- [ ] Health check endpoint
-- [ ] Graceful shutdown
-- [ ] Database backups
-- [ ] Load balancer ready
-- [ ] CI/CD pipeline
-- [ ] Documentation updated
-- [ ] Security audit done
-
-## 📖 Additional Resources
+## 📚 Additional Resources
 
 - [NestJS Documentation](https://docs.nestjs.com)
-- [TypeORM Documentation](https://typeorm.io)
-- [12-Factor App](https://12factor.net)
-- [OWASP Security](https://owasp.org)
+- [Appwrite Documentation](https://appwrite.io/docs)
+- [class-validator](https://github.com/typestack/class-validator)
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
 
-## 💡 Pro Tips
+## 📝 License
 
-1. **Start simple, add complexity as needed**
-2. **Write tests from the beginning**
-3. **Use TypeScript strictly** (no `any`)
-4. **Document your API** (Swagger)
-5. **Monitor everything** (logs, metrics)
-6. **Plan for failures** (error handling)
-7. **Keep modules focused** (single responsibility)
-8. **Review code regularly** (refactor)
-9. **Update dependencies** (security)
-10. **Learn from production** (iterate)
+MIT
 
----
+## 👨‍💻 Author
 
-This structure has been battle-tested in production e-commerce systems handling thousands of orders daily. It provides a solid foundation that scales from MVP to enterprise.
+RubberTapAI Capstone Project
