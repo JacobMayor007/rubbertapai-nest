@@ -3,6 +3,7 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { User } from './entities/user.entity';
 import { AppwriteService } from '../../config/appwrite.module';
+import { Models } from 'node-appwrite';
 
 @Injectable()
 export class UsersService {
@@ -16,31 +17,26 @@ export class UsersService {
       this.collectionId,
     );
 
-    const user = await this.appwriteService.databases.createDocument(
-      databaseId,
-      collectionId,
-      'unique()',
-      {
-        ...createUserDto,
-      },
-    );
+    const user = await this.appwriteService.databases.createDocument<
+      Models.Document & User
+    >(databaseId, collectionId, 'unique()', {
+      ...createUserDto,
+    });
 
     return this.mapAppwriteDocToUser(user);
   }
 
-  async findOne(id: string): Promise<User | null> {
+  async findOne(id: string, currentUser: User): Promise<User | null> {
     const databaseId = this.appwriteService.getDatabaseId();
     const collectionId = this.appwriteService.getCollectionId(
       this.collectionId,
     );
 
     try {
-      const user = await this.appwriteService.databases.getDocument(
-        databaseId,
-        collectionId,
-        id,
-      );
-      return this.mapAppwriteDocToUser(user);
+      const user = await this.appwriteService.databases.getDocument<
+        Models.Document & User
+      >(databaseId, collectionId, id);
+      return this.returnFullOrHalfInfo(id, currentUser, user);
     } catch (error) {
       return null;
     }
@@ -53,12 +49,9 @@ export class UsersService {
     );
 
     try {
-      const user = await this.appwriteService.databases.updateDocument(
-        databaseId,
-        collectionId,
-        id,
-        updateUserDto,
-      );
+      const user = await this.appwriteService.databases.updateDocument<
+        Models.Document & User
+      >(databaseId, collectionId, id, updateUserDto);
       return this.mapAppwriteDocToUser(user);
     } catch (error) {
       return null;
@@ -83,7 +76,7 @@ export class UsersService {
     }
   }
 
-  private mapAppwriteDocToUser(doc: any): User {
+  private mapAppwriteDocToUser(doc: Models.Document & User): User {
     return {
       $id: doc.$id,
       $createdAt: doc.$createdAt,
@@ -94,6 +87,7 @@ export class UsersService {
       subscription: doc.subscription,
       username: doc.username,
       imageURL: doc.imageURL,
+      role: doc.role,
       API_KEY: doc.API_KEY,
       notif: doc.notif,
       pushToken: doc.pushToken,
@@ -101,5 +95,27 @@ export class UsersService {
       messageAlert: doc.messageAlert,
       marketAlert: doc.marketAlert,
     };
+  }
+
+  private returnFullOrHalfInfo(
+    id: string,
+    currentUser: User,
+    doc: Models.Document & User,
+  ): User {
+    const fullUser = this.mapAppwriteDocToUser(doc);
+
+    if (id === currentUser.$id || currentUser.role === 'admin') {
+      return fullUser;
+    }
+
+    return {
+      $id: fullUser.$id,
+      $createdAt: fullUser.$createdAt,
+      fullName: fullUser.fullName,
+      username: fullUser.username,
+      imageURL: fullUser.imageURL,
+      role: fullUser.role,
+      email: fullUser.email, // 🔒 Consider if guests should see this
+    } as User;
   }
 }

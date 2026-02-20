@@ -3,6 +3,7 @@ export interface IUser {
   $createdAt: string;
   email: string;
   fullName: string;
+  role: 'farmer' | 'buyer' | 'admin';
   fName: string;
   lName: string;
   subscription: boolean;

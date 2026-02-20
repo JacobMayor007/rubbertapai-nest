@@ -143,24 +143,22 @@ export class PermissionsGuard implements CanActivate {
 export class OwnershipGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest();
-    const user = request.user;
+
     const params = request.params;
+    console.log(params.id);
 
     /**
      * Check if resource belongs to user
      * Example: /users/:id should only be accessible by user with that ID
      * (unless they're an admin)
      */
-    if (user.roles?.includes('admin')) {
-      return true; // Admins can access everything
-    }
 
     /**
      * Check ownership
      * This is simplified - in production, you'd fetch the resource
      * and check ownership
      */
-    if (params.userId && params.userId !== user.id) {
+    if (!params.id) {
       throw new ForbiddenException('You can only access your own resources');
     }
 

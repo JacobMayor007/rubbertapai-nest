@@ -4,6 +4,7 @@ import {
   IsBoolean,
   IsOptional,
   IsUrl,
+  IsEnum,
 } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
@@ -11,6 +12,12 @@ export class CreateUserDto {
   @ApiProperty({ description: 'The email address of the user' }) // For Swagger docs
   @IsEmail()
   email!: string; // Added '!' - "Trust me, it will be assigned"
+
+  @IsEnum(['farmer', 'admin', 'buyer'], {
+    message: 'Role required',
+  })
+  role?: 'farmer' | 'admin' | 'buyer';
+
   @ApiPropertyOptional() // Tells Swagger this is not required
   @IsOptional() // Tells NestJS: "If this is missing, don't throw an error"
   @IsString()

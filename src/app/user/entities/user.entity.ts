@@ -5,6 +5,7 @@ export class User {
   fullName?: string;
   fName?: string;
   lName?: string;
+  role?: 'farmer' | 'buyer' | 'admin';
   subscription?: boolean;
   username?: string;
   imageURL?: string;

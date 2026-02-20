@@ -51,6 +51,7 @@ describe('UsersService', () => {
         imageURL: 'https://example.com/image.jpg',
         API_KEY: 'api_key_123',
         notif: true,
+        role: 'farmer',
         pushToken: 'push_token_123',
         weatherAlert: true,
         messageAlert: true,
@@ -96,7 +97,25 @@ describe('UsersService', () => {
 
       mockAppwriteService.databases.getDocument.mockResolvedValue(mockDocument);
 
-      const result = await service.findOne('user_123');
+      const currentUser = {
+        $id: 'user_123',
+        $createdAt: new Date().toISOString(),
+        email: 'test@example.com',
+        fullName: 'Test User',
+        fName: 'Test',
+        lName: 'User',
+        subscription: true,
+        username: 'testuser',
+        imageURL: 'https://example.com/image.jpg',
+        API_KEY: 'api_key_123',
+        notif: true,
+        pushToken: 'push_token_123',
+        weatherAlert: true,
+        messageAlert: true,
+        marketAlert: false,
+      };
+
+      const result = await service.findOne('user_123', currentUser);
       expect(result).toBeDefined();
       expect(result?.email).toBe('test@example.com');
     });
@@ -189,11 +208,17 @@ describe('UsersController', () => {
       username: 'testuser',
       imageURL: 'https://example.com/image.jpg',
       API_KEY: 'api_key_123',
+      role: 'farmer',
       notif: true,
       pushToken: 'push_token_123',
       weatherAlert: true,
       messageAlert: true,
       marketAlert: false,
+    };
+
+    const mockUser: any = {
+      $id: 'user_123',
+      email: 'test@example.com',
     };
 
     const mockDocument = {

@@ -1,18 +1,11 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
+import { User } from 'src/app/user/entities/user.entity';
 
-/**
- * CURRENT USER DECORATOR
- *
- * Extracts authenticated user from request
- * Simplifies controller code
- */
 export const CurrentUser = createParamDecorator(
-  (data: string | undefined, ctx: ExecutionContext) => {
+  (data: keyof User | undefined, ctx: ExecutionContext) => {
     const request = ctx.switchToHttp().getRequest();
-    const user = request.user;
+    const user = request.user as User;
 
-    // If property name provided, return that property
-    // Otherwise return entire user object
     return data ? user?.[data] : user;
   },
 );
